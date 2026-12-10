@@ -164,13 +164,13 @@ size arm-none-eabi-gcc version 9.2.1 -Os :
      tak nějak hlídá aby nebylo možné vytvářet reference na objekt, který neexistuje (skončila mu doba života),
      na rozdíl od ukazatelů, kde je pak možné přes (nenulový) ukazatel například volat metodu objektu, který je už dávno
      mimo paměť. Což zamozřejmě skončí fatální chybou. Bez referencí by se neobešly kopírovací konstruktory.
-     Ale nechtěl bych to rozebírat do detailů, kterým stejně úplně nerozumím, přečtěte si Bruce Eckela, stačí
+     Ale nechtěl bych to rozebírat do detailů, kterým stejně úplně nerozumím, přečtěte si Bruce Eckela @cite Eckel, stačí
      si zapamatovat, že se s tím líp pracuje a také to o něco lépe funguje. Je to prostě něco jako konstantní ukazatel,
      který se automaticky dereferencuje. Kód tím také nijak neroste. A možná je to na pochopení lepší než ty ukazatele.
      Údajně to pochází z jazyka Algol nebo Pascal. Používám to v programech často a zdá se, že to spokojeně funguje.
      
 @section secVirtualMethods Virtuální metody.
-     Umožňují vytvářet programová rozhraní bez zásahu do původního kódu. V čistém C se používají callback funkce,
+     Umožňují vytvářet programová rozhraní bez zásahu do původního kódu. V čistém C se používají ukazatele na funkce,
      virtuální metody jsou o něco přehlednější, ale pro někoho příliš abstraktní. Dost špatně se to vysvětluje, ale
      zkusme to. Mějme protokolový stack a představme si, že hardware je jaksi "naspodu", je to třída Usart a
      její instance usart. Nad ní je jediná další vrstva, třída Print, resp. její instance console. Obě tyto
@@ -197,7 +197,7 @@ size arm-none-eabi-gcc version 9.2.1 -Os :
      tom nic není, tohle jednou napíšete a pak to jen používáte. A když to takhle vyzobu ze zdrojáků aby se to důležité
      vešlo na jednu obrazovku, je vidět, že je to opravdu jen pár velmi jednoduchých funkcí, bohužel jsou však
      dost složitě provázány a dohledávat to ve zdrojácích není snadné. V C-čku by to šlo napsat jednodušeji tak, že by
-     se to dalo úplně všechno do jedné funkce - callbacku, hodně by tím však utrpěla možnost znovupoužití tohoto kódu.
+     se to dalo úplně všechno do jedné funkce, hodně by tím však utrpěla možnost znovupoužití tohoto kódu.
      Opět není generován žádný zbytečný kód navíc, uvádí se, že pokud takto používáme dědičnost a virtuální metody,
      překladač vyneruje navíc tabulku VTABLE, ale pokud jsou metody takhle jednoduché a definované přímo v hlavičce,
      jsou inline a nepřekáží. Možná tam nějaká tabulka VTABLE bude, možná nebude, protože překladač v takto jednoduchém
@@ -219,9 +219,9 @@ size arm-none-eabi-gcc version 9.2.1 -Os :
      důležité je to = 0 na konci. To značí čistou virtuální metodu (pure virtual) a pokud třída obsahuje jen
      jedinou takovou metodu, je překladačem považována za abstraktní a nemůžeme pak vytvořit její instanci.
      Pokud takovou třídu zdědíme, pak musíme čistě abstraktní metodu přetížit, tj. vytvořit její tělo.
-     V čistém C je to něco jako callback funkce - tady lze zapomenout tento callback nastavit, což pak končí
+     V čistém C je to něco jako ukazatel na funkci - tady lze zapomenout tento ukazatel nastavit, což pak končí
      chybou. V C++ to nejde, překladač nás s tím vyhodí. Je to hodně zjednodušeně řečeno, ale podrobnosti nejsou
-     zase tak podstatné. Opět bych odkázal na Eckela, jeho dvojdílná bichle "Myslíme v jazyce C++" je
+     zase tak podstatné. Opět bych odkázal na @cite Eckel Eckela, jeho dvojdílná bichle je
      dostatečně podrobná, aby každého přešla chuť se C++ naučit.
      
 @section secOverloading Přetěžování funkcí, operátory.

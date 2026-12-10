@@ -2,7 +2,7 @@
 #define HARDWAREOUTPUT_H
 #include "baselayer.h"
 //! [HiddenImplemntationExampleDecl]
-//! @file hardwarehutput.h
+//! @file hardwareoutput.h
 /** @class HardwareOutput
  *  @brief Skrytá implementace.
  * 
